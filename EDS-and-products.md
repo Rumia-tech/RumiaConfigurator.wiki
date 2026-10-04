@@ -5,13 +5,13 @@ picks their EDS automatically, and what happens when it cannot.
 
 Source files:
 
-- [`src/rumia_configurator/profiles/eds.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/profiles/eds.py): tolerant loader of EDS and DCF
+- [`src/rumia_configurator/profiles/eds.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/profiles/eds.py): tolerant loader of EDS and DCF
   files, warnings, minimal CiA 301 dictionary
-- [`src/rumia_configurator/profiles/catalog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/profiles/catalog.py): the Rumia products and the
+- [`src/rumia_configurator/profiles/catalog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/profiles/catalog.py): the Rumia products and the
   recognition rules
-- [`src/rumia_configurator/profiles/association.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/profiles/association.py): `ProfileRegistry`, the
+- [`src/rumia_configurator/profiles/association.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/profiles/association.py): `ProfileRegistry`, the
   profile of each node for the session
-- [`src/rumia_configurator/gui/views/profile_dialog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/profile_dialog.py): the *Associate
+- [`src/rumia_configurator/gui/views/profile_dialog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/profile_dialog.py): the *Associate
   profile…* dialog and the list of EDS warnings
 
 ## Loading EDS and DCF files (FR-SDO-12)
@@ -54,7 +54,7 @@ index and sub-index (parameters page, a later task).
 
 ## Recognising the Rumia products (FR-NET-03, FR-NET-08)
 
-`recognize(info)` in [`src/rumia_configurator/profiles/catalog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/profiles/catalog.py) looks at the
+`recognize(info)` in [`src/rumia_configurator/profiles/catalog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/profiles/catalog.py) looks at the
 identity read from the node (0x1008, 0x1018) and applies these rules in
 order:
 
@@ -121,7 +121,7 @@ Example: an "INCLI Sense 2" with its own EDS.
 
 1. Put the EDS in `src/rumia_configurator/profiles/data/incli_sense_2/`.
 2. Add the product to `PRODUCTS` in
-   [`src/rumia_configurator/profiles/catalog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/profiles/catalog.py), with the exact values its
+   [`src/rumia_configurator/profiles/catalog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/profiles/catalog.py), with the exact values its
    firmware answers to 0x1008:
 
    ```python
@@ -137,13 +137,13 @@ Example: an "INCLI Sense 2" with its own EDS.
 
 ## Tests
 
-- [`tests/test_eds.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_eds.py): the Smart IMU EDS loads with its warnings (acceptance
+- [`tests/test_eds.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_eds.py): the Smart IMU EDS loads with its warnings (acceptance
   of T1.6), DCF files, missing mandatory objects, `$NODEID` defaults, every
   `EdsLoadErrorKind`, the minimal dictionary.
-- [`tests/test_catalog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_catalog.py): one case for each recognition rule, conflicts of
+- [`tests/test_catalog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_catalog.py): one case for each recognition rule, conflicts of
   name and code, Vendor-ID rule, every product EDS loads.
-- [`tests/test_node_profiles.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_node_profiles.py): automatic profile, minimal dictionary, choice
+- [`tests/test_node_profiles.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_node_profiles.py): automatic profile, minimal dictionary, choice
   by hand wins, back to automatic, session only, file with warnings, bad file.
-- [`tests/test_profile_gui.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_profile_gui.py): RUMIA badge, *Associate profile…* on a node
+- [`tests/test_profile_gui.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_profile_gui.py): RUMIA badge, *Associate profile…* on a node
   without name, header, cancelled choice, bad file explained, warnings in
   plain words, dialog options, panel width.

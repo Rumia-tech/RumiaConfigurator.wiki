@@ -24,7 +24,7 @@ and update this guide if what you changed is described here.
 
 Example: a boolean `confirm_on_quit`, default `True`.
 
-1. In [`src/rumia_configurator/core/settings.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/settings.py), add the field to `Settings`
+1. In [`src/rumia_configurator/core/settings.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/settings.py), add the field to `Settings`
    with its default and a short comment:
 
    ```python
@@ -37,7 +37,7 @@ Example: a boolean `confirm_on_quit`, default `True`.
    - a choice among strings: a tuple constant (like `THEMES`) and an entry in
      `_ALLOWED_VALUES`;
    - a number that must be greater than zero: add the name to `_POSITIVE_INTS`.
-3. In [`tests/test_settings.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_settings.py), add the field to
+3. In [`tests/test_settings.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_settings.py), add the field to
    `test_save_and_load_round_trip` with a non-default value, and add a test
    for an invalid value if the field has limits.
 4. Use it in the interface through the settings the main window holds:
@@ -70,7 +70,7 @@ Check: `uv run pytest tests/test_settings.py`.
    uv run python scripts/i18n.py update
    ```
 
-3. Translate. In [`src/rumia_configurator/gui/translations/rumia_configurator_it.ts`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/translations/rumia_configurator_it.ts)
+3. Translate. In [`src/rumia_configurator/gui/translations/rumia_configurator_it.ts`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/translations/rumia_configurator_it.ts)
    find the new `<message>`, write the Italian text in `<translation>` and
    remove `type="unfinished"`. In `rumia_configurator_en.ts` do the same with
    the English source text (for plurals, write both forms). Qt Linguist does
@@ -95,7 +95,7 @@ Commit the code, the two `.ts` files and the two `.qm` files together.
 Example: a *Disconnect* button in the top bar that asks the main window to do
 something.
 
-1. In the view ([`src/rumia_configurator/gui/views/top_bar.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/top_bar.py)), declare a
+1. In the view ([`src/rumia_configurator/gui/views/top_bar.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/top_bar.py)), declare a
    signal on the class and create the button in `__init__`, with an empty
    text:
 
@@ -115,7 +115,7 @@ something.
    colors or sizes on the button: see [Theme](Theme#brand-components).
 2. Set its text and tooltip in `retranslate()` with `self.tr()`, then follow
    [Add a translated text](#add-a-translated-text).
-3. In [`src/rumia_configurator/gui/main_window.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/main_window.py), connect the signal to a
+3. In [`src/rumia_configurator/gui/main_window.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/main_window.py), connect the signal to a
    method of `MainWindow` that does the work:
 
    ```python
@@ -129,7 +129,7 @@ something.
    Views emit signals; the main window applies changes and saves settings.
    If the action is destructive, ask for confirmation first
    ([Architecture](Architecture#rules-that-are-never-broken), rule 5).
-4. Add a test in [`tests/test_main_window.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_main_window.py) that clicks the button
+4. Add a test in [`tests/test_main_window.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_main_window.py) that clicks the button
    (`window.top_bar.disconnect_button.click()`) and checks the result.
 5. Something added to the top bar makes the window wider, and the top bar has
    only about 100 px left in Italian. The test
@@ -147,7 +147,7 @@ and languages.
 
 Example: a *Diagnostics* tab, shown only in Expert mode.
 
-1. In [`src/rumia_configurator/gui/views/workspace.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/workspace.py):
+1. In [`src/rumia_configurator/gui/views/workspace.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/workspace.py):
    - add the key to `TAB_KEYS`, in the position the tab should have:
      `TAB_KEYS = ("overview", ..., "monitor", "log", "diagnostics")`;
    - add it to `BASE_TABS` too if it must be visible in Base mode;
@@ -156,7 +156,7 @@ Example: a *Diagnostics* tab, shown only in Expert mode.
      `retranslate()`.
 2. Follow [Add a translated text](#add-a-translated-text) for the new texts.
 3. Update the expected list in `test_base_mode_shows_overview_and_plots_only`
-   ([`tests/test_main_window.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_main_window.py)).
+   ([`tests/test_main_window.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_main_window.py)).
 4. When the real page exists, replace the `PlaceholderPage` for that key with
    the new widget.
 
@@ -192,7 +192,7 @@ Check: `uv run pytest tests/test_theme_qt.py` (every bundled icon must render).
 
 ## Add or change a color
 
-Colors are only in [`src/rumia_configurator/gui/theme/tokens.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/theme/tokens.py). Ask first:
+Colors are only in [`src/rumia_configurator/gui/theme/tokens.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/theme/tokens.py). Ask first:
 the brand palette is decided, and a new color must be agreed.
 
 To **change** a value, edit it in `LIGHT` and/or `DARK`, upper case
@@ -202,7 +202,7 @@ To **add** a role, for example `warning_bg`:
 
 1. Add the field to the `Palette` dataclass with a comment on its use, and a
    value in **both** `LIGHT` and `DARK` (the code does not start otherwise).
-2. Use it in [`src/rumia_configurator/gui/theme/qss.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/theme/qss.py) as `{p.warning_bg}`,
+2. Use it in [`src/rumia_configurator/gui/theme/qss.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/theme/qss.py) as `{p.warning_bg}`,
    usually with a new `role` or `kind` value.
 3. Declare every text/background combination it creates in `TEXT_PAIRS` (4.5:1)
    and every graphic one in `GRAPHIC_PAIRS` (3:1).
@@ -224,7 +224,7 @@ is emitted.
 
 Example: `--safe-mode`.
 
-1. In [`src/rumia_configurator/cli.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/cli.py), add the option in `build_parser()`:
+1. In [`src/rumia_configurator/cli.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/cli.py), add the option in `build_parser()`:
 
    ```python
    parser.add_argument(
@@ -241,7 +241,7 @@ Example: `--safe-mode`.
    the other commands must work without a display.
 3. Command-line messages are in English and are not translated. Errors go to
    stderr in three parts (what, why, what to do) and return exit code 1.
-4. Add a test in [`tests/test_cli.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_cli.py), for example
+4. Add a test in [`tests/test_cli.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_cli.py), for example
    `build_parser().parse_args(["--safe-mode"]).safe_mode is True`.
 5. Add the option to the table in [Environment](Environment#everyday-commands).
 
@@ -254,7 +254,7 @@ operation that can stop a machine or lose settings asks first. Example: *Store
 parameters* (write "save" into 0x1010).
 
 1. In the method of `MainWindow` (or of the view) that starts the operation,
-   ask with `dialogs.confirm_action()` from [`src/rumia_configurator/gui/dialogs.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/dialogs.py)
+   ask with `dialogs.confirm_action()` from [`src/rumia_configurator/gui/dialogs.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/dialogs.py)
    and stop if the answer is no:
 
    ```python
@@ -278,7 +278,7 @@ parameters* (write "save" into 0x1010).
    not confirm.
 3. Run the operation in a worker and report the outcome in the status bar,
    with a warning callout if it did not succeed.
-4. Tests (see [`tests/test_nmt_gui.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_nmt_gui.py)): replace `dialogs.confirm_action` with
+4. Tests (see [`tests/test_nmt_gui.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_nmt_gui.py)): replace `dialogs.confirm_action` with
    a function that records the question and answers no, and check that
    **nothing** reached the bus or the node; then answer yes and check the
    outcome.
@@ -287,12 +287,12 @@ parameters* (write "save" into 0x1010).
 ## Regenerate icons and logos
 
 The window icon, the top bar logos and the executables' icons are generated by
-[`packaging/make_icons.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/packaging/make_icons.py) from two sources:
+[`packaging/make_icons.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/packaging/make_icons.py) from two sources:
 
 | Source | Generates |
 | --- | --- |
-| [`packaging/icons/rumia_mark.svg`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/packaging/icons/rumia_mark.svg) (vector Rumia mark) | [`packaging/icons/rumia.ico`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/packaging/icons/rumia.ico), `rumia.icns`, `rumia.png`, [`src/rumia_configurator/gui/assets/app_icon.png`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/assets/app_icon.png) |
-| [`packaging/icons/rumia_logo.png`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/packaging/icons/rumia_logo.png) (mark + RUMIA wordmark) | [`src/rumia_configurator/gui/assets/logo_light.png`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/assets/logo_light.png), `logo_dark.png` |
+| [`packaging/icons/rumia_mark.svg`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/packaging/icons/rumia_mark.svg) (vector Rumia mark) | [`packaging/icons/rumia.ico`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/packaging/icons/rumia.ico), `rumia.icns`, `rumia.png`, [`src/rumia_configurator/gui/assets/app_icon.png`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/assets/app_icon.png) |
+| [`packaging/icons/rumia_logo.png`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/packaging/icons/rumia_logo.png) (mark + RUMIA wordmark) | [`src/rumia_configurator/gui/assets/logo_light.png`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/assets/logo_light.png), `logo_dark.png` |
 
 1. Replace the source file, keeping its name.
 2. Run:

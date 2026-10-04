@@ -1,4 +1,4 @@
-[`src/rumia_configurator/core/`](https://github.com/Rumia-tech/RumiaConfigurator/tree/v0.6.0/src/rumia_configurator/core) contains services written in pure Python. They
+[`src/rumia_configurator/core/`](https://github.com/Rumia-tech/RumiaConfigurator/tree/v0.6.1/src/rumia_configurator/core) contains services written in pure Python. They
 never import Qt, so they can be used from the command line and tested without a
 display. Mypy checks this folder in strict mode.
 
@@ -6,9 +6,9 @@ Today there are three modules: user folders, settings and the application log.
 
 Source files:
 
-- [`src/rumia_configurator/core/paths.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/paths.py)
-- [`src/rumia_configurator/core/settings.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/settings.py)
-- [`src/rumia_configurator/core/app_log.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/app_log.py)
+- [`src/rumia_configurator/core/paths.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/paths.py)
+- [`src/rumia_configurator/core/settings.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/settings.py)
+- [`src/rumia_configurator/core/app_log.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/app_log.py)
 
 ## User folders: `core/paths.py`
 

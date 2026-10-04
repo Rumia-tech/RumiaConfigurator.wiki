@@ -5,15 +5,15 @@ the virtual bus is opened only by demo mode.
 
 Source files:
 
-- [`src/rumia_configurator/core/connection/adapters.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/connection/adapters.py): supported backends,
+- [`src/rumia_configurator/core/connection/adapters.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/connection/adapters.py): supported backends,
   adapter detection, Rumia USB identifiers
-- [`src/rumia_configurator/core/connection/errors.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/connection/errors.py): `ErrorKind`,
+- [`src/rumia_configurator/core/connection/errors.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/connection/errors.py): `ErrorKind`,
   `ConnectionFailure` and the classification of python-can exceptions
-- [`src/rumia_configurator/core/connection/service.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/connection/service.py): `ConnectionService`,
+- [`src/rumia_configurator/core/connection/service.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/connection/service.py): `ConnectionService`,
   states and controller health
-- [`src/rumia_configurator/gui/connection.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/connection.py): `ConnectionController` (worker
+- [`src/rumia_configurator/gui/connection.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/connection.py): `ConnectionController` (worker
   threads and Qt signals) and the error messages
-- [`src/rumia_configurator/gui/views/adapter_dialog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/adapter_dialog.py): the *Other adapter…*
+- [`src/rumia_configurator/gui/views/adapter_dialog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/adapter_dialog.py): the *Other adapter…*
   dialog
 
 The `core` modules do not import Qt; `rumia-configurator adapters` uses them
@@ -201,15 +201,15 @@ own `QThreadPool`:
 python-can supports more interfaces than the application offers. To add one
 (for example `vector`):
 
-1. In [`src/rumia_configurator/core/connection/adapters.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/connection/adapters.py), add a `Backend` to
+1. In [`src/rumia_configurator/core/connection/adapters.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/connection/adapters.py), add a `Backend` to
    `BACKENDS` with the python-can interface name, a label, a channel example,
    the systems where it works and `needs_bitrate`.
 2. If its open errors are not classified well, add the text or exception to
-   `classify_open_error()` in [`src/rumia_configurator/core/connection/errors.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/connection/errors.py),
-   and a case to [`tests/test_connection_errors.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_connection_errors.py) with the **real**
+   `classify_open_error()` in [`src/rumia_configurator/core/connection/errors.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/connection/errors.py),
+   and a case to [`tests/test_connection_errors.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_connection_errors.py) with the **real**
    exception (try it on a machine without the driver).
 3. If it needs a vendor driver, add a remedy in `_driver_remedy()` in
-   [`src/rumia_configurator/gui/connection.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/connection.py) and translate it
+   [`src/rumia_configurator/gui/connection.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/connection.py) and translate it
    ([Add a translated text](Recipes#add-a-translated-text)).
 4. Update the tables of this page. The backend appears in *Other adapter…* on
    the systems you listed.
@@ -224,13 +224,13 @@ executables (see [Architecture](Architecture#dependencies)).
 - **Tests on the virtual bus**: the `simulator` fixture plus
   `ConnectionService().connect_virtual(sim_channel)`; see
   `test_virtual_bus_finds_the_simulated_nodes` in
-  [`tests/test_connection_service.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_connection_service.py).
+  [`tests/test_connection_service.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_connection_service.py).
 - **Fake buses for failures**: `ConnectionService(bus_factory, system, slcan_probe)`
   takes replacements for `can.Bus`, `platform.system()` and the serial port
   check (a function that returns what the port answered). The `FakeBus` in
-  [`tests/test_connection_service.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_connection_service.py) opens, delivers
+  [`tests/test_connection_service.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_connection_service.py) opens, delivers
   error frames and can be "unplugged".
-- **Error dialogs**: [`tests/test_connection_gui.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_connection_gui.py) replaces
+- **Error dialogs**: [`tests/test_connection_gui.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_connection_gui.py) replaces
   `QMessageBox.critical` and checks the three parts.
 - **Adapters on this computer**: `uv run rumia-configurator adapters`.
 

@@ -56,7 +56,7 @@ If you are new to the project, read the pages in this order:
 ## Conventions used in this guide
 
 - File paths are written from the root of the repository, for example
-  [`src/rumia_configurator/core/settings.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/settings.py).
+  [`src/rumia_configurator/core/settings.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/settings.py).
 - Requirement codes such as `FR-APP-01` or `UI-COL-02` refer to the project
   requirements; they also appear in commit messages and docstrings, so you can
   search the code for them.

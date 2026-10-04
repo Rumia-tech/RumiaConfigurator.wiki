@@ -10,17 +10,17 @@ their heartbeat and transmit PDOs with plausible data. It has two uses:
 
 Source files:
 
-- [`src/rumia_configurator/core/simulator/simulator.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/simulator/simulator.py): `Simulator`, the bus
+- [`src/rumia_configurator/core/simulator/simulator.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/simulator/simulator.py): `Simulator`, the bus
   and the tick thread
-- [`src/rumia_configurator/core/simulator/node.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/simulator/node.py): `SimulatedNode`, what every
+- [`src/rumia_configurator/core/simulator/node.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/simulator/node.py): `SimulatedNode`, what every
   simulated device does
-- [`src/rumia_configurator/core/simulator/products.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/simulator/products.py): `SmartImuNode` and
+- [`src/rumia_configurator/core/simulator/products.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/simulator/products.py): `SmartImuNode` and
   `IncliSenseNode`
-- [`src/rumia_configurator/core/simulator/signals.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/simulator/signals.py): the generated
+- [`src/rumia_configurator/core/simulator/signals.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/simulator/signals.py): the generated
   measurements
-- [`src/rumia_configurator/profiles/eds.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/profiles/eds.py): tolerant EDS import, also used by
+- [`src/rumia_configurator/profiles/eds.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/profiles/eds.py): tolerant EDS import, also used by
   the simulator
-- [`src/rumia_configurator/gui/views/demo_banner.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/demo_banner.py): the demo mode banner
+- [`src/rumia_configurator/gui/views/demo_banner.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/demo_banner.py): the demo mode banner
 
 Like the rest of `core/`, the simulator does not import Qt.
 
@@ -57,7 +57,7 @@ state. `SimulatedNode` adds what a real device does on top of that:
 | 0x1010 store | accepts only the signature `save` (0x65766173); anything else aborts with 0x08000020. The current values survive the next reset. |
 | 0x1011 restore | accepts only `load` (0x64616F6C); the EDS defaults come back at the next reset. Reading 0x1010/0x1011 gives 1 ("saves on command"). |
 | Heartbeat stopped on purpose | `stop_heartbeat()` stops it, as a node whose cable was cut; `resume_heartbeat()` starts it again with the period of 0x1017. Used by the heartbeat alarm tests. |
-| 0x1008 missing in the EDS | the node answers with the `ProductName` of the EDS, as the improved firmware will. The real Smart IMU of today has no 0x1008: to simulate it, delete the object after creating the node (`del node.local.object_dictionary[0x1008]`, as [`tests/test_profile_gui.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_profile_gui.py) does). |
+| 0x1008 missing in the EDS | the node answers with the `ProductName` of the EDS, as the improved firmware will. The real Smart IMU of today has no 0x1008: to simulate it, delete the object after creating the node (`del node.local.object_dictionary[0x1008]`, as [`tests/test_profile_gui.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_profile_gui.py) does). |
 
 ### TPDOs
 
@@ -104,7 +104,7 @@ preset at that moment. The resolution 0x6000 accepts 1, 10, 100 or 1000
 
 ### The INCLI Sense EDS is provisional
 
-[`src/rumia_configurator/profiles/data/incli_sense/incli_sense.eds`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/profiles/data/incli_sense/incli_sense.eds) was written
+[`src/rumia_configurator/profiles/data/incli_sense/incli_sense.eds`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/profiles/data/incli_sense/incli_sense.eds) was written
 for the simulator from the CiA 410 profile: device type 0x0002019A (profile
 410, two axes), the objects above, TPDO1 with both slopes every 100 ms. The
 filter object is not there because it is not defined yet. Replace the file
@@ -125,7 +125,7 @@ half-done. An exception in one node is logged and does not stop the others.
 ### The EDS loader
 
 The simulator loads EDS files with `load_object_dictionary()` from
-[`src/rumia_configurator/profiles/eds.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/profiles/eds.py), which is the first piece of FR-SDO-12
+[`src/rumia_configurator/profiles/eds.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/profiles/eds.py), which is the first piece of FR-SDO-12
 (an incomplete EDS loads anyway, with warnings):
 
 - empty numeric fields of `[DeviceInfo]` (the Smart IMU EDS has
@@ -140,7 +140,7 @@ The simulator loads EDS files with `load_object_dictionary()` from
 
 ## Using it in tests
 
-[`tests/conftest.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/conftest.py) provides the fixtures; each test gets its own virtual
+[`tests/conftest.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/conftest.py) provides the fixtures; each test gets its own virtual
 channel, so tests never see each other's frames.
 
 | Fixture | What it gives |
@@ -166,7 +166,7 @@ def test_event_timer_is_readable(simulator: Simulator, app_network: canopen.Netw
 
 For a node with special settings, build the `Simulator` yourself on
 `sim_channel`, as `test_incli_inversion_preset_and_offsets` in
-[`tests/test_simulator.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_simulator.py) does with a fixed slope.
+[`tests/test_simulator.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_simulator.py) does with a fixed slope.
 
 Tips:
 
@@ -182,7 +182,7 @@ Tips:
 ## Demo mode
 
 `rumia-configurator --demo` makes `run_gui(demo=True)` (in
-[`src/rumia_configurator/gui/app.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/app.py)) call `_start_demo()`, which:
+[`src/rumia_configurator/gui/app.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/app.py)) call `_start_demo()`, which:
 
 1. creates `Simulator(default_demo_nodes())` on the virtual channel
    `rumia-demo` (`DEMO_CHANNEL`) and starts it;
@@ -204,9 +204,9 @@ The adapter button reads "Virtual bus (demo)" and is locked.
 
 1. Put the product EDS in `src/rumia_configurator/profiles/data/<product>/`.
 2. If the measurements need a new signal, add a frozen dataclass with a
-   `sample(t)` method in [`src/rumia_configurator/core/simulator/signals.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/simulator/signals.py).
+   `sample(t)` method in [`src/rumia_configurator/core/simulator/signals.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/simulator/signals.py).
    Keep it a pure function of `t`: tests rely on repeatable values.
-3. In [`src/rumia_configurator/core/simulator/products.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/simulator/products.py), subclass
+3. In [`src/rumia_configurator/core/simulator/products.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/simulator/products.py), subclass
    `SimulatedNode`:
 
    ```python
@@ -224,10 +224,10 @@ The adapter button reads "Virtual bus (demo)" and is locked.
    side effects (like the INCLI preset), add a write callback with
    `self.local.add_write_callback()` and raise `SdoAbortedError` to refuse a
    value.
-4. Export the class in [`src/rumia_configurator/core/simulator/__init__.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/simulator/__init__.py) and,
+4. Export the class in [`src/rumia_configurator/core/simulator/__init__.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/simulator/__init__.py) and,
    if it belongs in demo mode, add it to `default_demo_nodes()`. Node-IDs
    must be unique.
-5. Add tests in [`tests/test_simulator.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_simulator.py): SDO identity, PDO content and rate,
+5. Add tests in [`tests/test_simulator.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_simulator.py): SDO identity, PDO content and rate,
    and every side effect.
 
 To change the generated data of an existing product, change the defaults of

@@ -5,18 +5,18 @@ and checked.
 
 Source files:
 
-- [`src/rumia_configurator/core/network/nodes.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/network/nodes.py): `NodeInfo`, `NmtState`,
+- [`src/rumia_configurator/core/network/nodes.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/network/nodes.py): `NodeInfo`, `NmtState`,
   `SeenBy`
-- [`src/rumia_configurator/core/network/registry.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/network/registry.py): `NodeRegistry`: scan,
+- [`src/rumia_configurator/core/network/registry.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/network/registry.py): `NodeRegistry`: scan,
   passive listening, identity, heartbeat alarm, check of NMT commands
-- [`src/rumia_configurator/core/network/nmt.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/network/nmt.py): `NmtCommand`, `send_nmt()`,
+- [`src/rumia_configurator/core/network/nmt.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/network/nmt.py): `NmtCommand`, `send_nmt()`,
   `NmtOutcome`
-- [`src/rumia_configurator/gui/views/nmt_menu.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/nmt_menu.py): `NmtMenu`, the NMT menu of a
+- [`src/rumia_configurator/gui/views/nmt_menu.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/nmt_menu.py): `NmtMenu`, the NMT menu of a
   node
-- [`src/rumia_configurator/gui/dialogs.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/dialogs.py): `confirm_action()`, the confirmation
+- [`src/rumia_configurator/gui/dialogs.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/dialogs.py): `confirm_action()`, the confirmation
   of destructive operations
-- [`src/rumia_configurator/gui/network.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/network.py): `NetworkController`, the Qt side
-- [`src/rumia_configurator/gui/views/node_panel.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/node_panel.py): `NodePanel` and
+- [`src/rumia_configurator/gui/network.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/network.py): `NetworkController`, the Qt side
+- [`src/rumia_configurator/gui/views/node_panel.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/node_panel.py): `NodePanel` and
   `NodeRow`, the network panel on the left
 
 ## How a node is found
@@ -151,7 +151,7 @@ the alarm comes 1.5 s after the last heartbeat, plus at most 250 ms.
 
 An NMT command is one frame on COB-ID `0x000` with two bytes: the command
 specifier and the Node-ID (0 = every node). `send_nmt()` in
-[`src/rumia_configurator/core/network/nmt.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/core/network/nmt.py) sends it through
+[`src/rumia_configurator/core/network/nmt.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/core/network/nmt.py) sends it through
 `RecordingNetwork`, so it appears as a sent frame in the bus monitor.
 
 | Command | Byte | Expected after it | Per node | Whole network |
@@ -166,7 +166,7 @@ Where the user finds them:
 
 - the **NMT** button in the header of the selected node (`Workspace.nmt_button`)
   and the **right click** on a row of the panel open the same `NmtMenu`
-  ([`src/rumia_configurator/gui/views/nmt_menu.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/nmt_menu.py)); the entries that ask for
+  ([`src/rumia_configurator/gui/views/nmt_menu.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/nmt_menu.py)); the entries that ask for
   confirmation end with "…";
 - the *Start*, *Pre-op* and *Reset* buttons at the bottom of the panel send to
   the whole network.
@@ -233,18 +233,18 @@ NodeRegistry (core, no Qt)            NetworkController (gui)          NodePanel
 
 ## Tests
 
-- [`tests/test_node_registry.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_node_registry.py): scan and identity, passive discovery, NMT
+- [`tests/test_node_registry.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_node_registry.py): scan and identity, passive discovery, NMT
   state, heartbeat alarm on and off, heartbeat off, node without 0x1008, no
   nodes from PDOs, identity read again after boot-up, scan frames recorded,
   scan window.
-- [`tests/test_nmt.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_nmt.py): NMT frames, Start, Stop, Pre-operational and both
+- [`tests/test_nmt.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_nmt.py): NMT frames, Start, Stop, Pre-operational and both
   resets confirmed by the heartbeat, whole network, silent node, heartbeat
   off, node that ignores the command, commands recorded as sent.
-- [`tests/test_nmt_gui.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_nmt_gui.py): buttons enabled only when connected; a cancelled
+- [`tests/test_nmt_gui.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_nmt_gui.py): buttons enabled only when connected; a cancelled
   reset sends nothing; confirmed commands are sent and checked; Stop from the
   node menu asks nothing, a reset asks first; warning when a node does not
   confirm; the dialog defaults to Cancel.
-- [`tests/test_node_panel.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_node_panel.py) (acceptance of T1.4): in demo mode the scan shows
+- [`tests/test_node_panel.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_node_panel.py) (acceptance of T1.4): in demo mode the scan shows
   both nodes with their state; when a simulated node stops its heartbeat its
   row turns red and the status bar says so; selection by mouse and keyboard;
   the panel empties on disconnection and fits in 272 px.

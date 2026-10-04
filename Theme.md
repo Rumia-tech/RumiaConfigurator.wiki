@@ -1,6 +1,6 @@
 The look of the application follows the Rumia brand guidelines (v2). Everything
 visual — colors, fonts, sizes, icons — is defined once, in
-[`src/rumia_configurator/gui/theme/`](https://github.com/Rumia-tech/RumiaConfigurator/tree/v0.6.0/src/rumia_configurator/gui/theme), and widgets only say *what* they are
+[`src/rumia_configurator/gui/theme/`](https://github.com/Rumia-tech/RumiaConfigurator/tree/v0.6.1/src/rumia_configurator/gui/theme), and widgets only say *what* they are
 (a primary button, a card, an error callout), never *how* they look.
 
 ```
@@ -17,14 +17,14 @@ widgets/brand.py    brand components built on the style sheet
 
 Source files, from the repository root:
 
-- [`src/rumia_configurator/gui/theme/tokens.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/theme/tokens.py)
-- [`src/rumia_configurator/gui/theme/contrast.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/theme/contrast.py)
-- [`src/rumia_configurator/gui/theme/qss.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/theme/qss.py)
-- [`src/rumia_configurator/gui/theme/fonts.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/theme/fonts.py)
-- [`src/rumia_configurator/gui/theme/icons.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/theme/icons.py)
-- [`src/rumia_configurator/gui/theme/manager.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/theme/manager.py)
-- [`src/rumia_configurator/gui/widgets/brand.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/widgets/brand.py)
-- [`src/rumia_configurator/gui/theme_demo.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/theme_demo.py)
+- [`src/rumia_configurator/gui/theme/tokens.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/theme/tokens.py)
+- [`src/rumia_configurator/gui/theme/contrast.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/theme/contrast.py)
+- [`src/rumia_configurator/gui/theme/qss.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/theme/qss.py)
+- [`src/rumia_configurator/gui/theme/fonts.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/theme/fonts.py)
+- [`src/rumia_configurator/gui/theme/icons.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/theme/icons.py)
+- [`src/rumia_configurator/gui/theme/manager.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/theme/manager.py)
+- [`src/rumia_configurator/gui/widgets/brand.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/widgets/brand.py)
+- [`src/rumia_configurator/gui/theme_demo.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/theme_demo.py)
 
 ## Design tokens: `theme/tokens.py`
 
@@ -88,7 +88,7 @@ foreground role, a background role, the minimum ratio and what it is used for:
 ContrastPair("link_on_surface", "surface", TEXT_MIN, "links in panels")
 ```
 
-[`tests/test_theme_tokens.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_theme_tokens.py) checks every pair in both themes. A graphic pair
+[`tests/test_theme_tokens.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_theme_tokens.py) checks every pair in both themes. A graphic pair
 may carry a `waiver`, a written reason for accepting it below the minimum; the
 only one today is the Pre-op LED. A test also fails if a waiver is no longer
 needed, so exceptions do not pile up by habit.
@@ -261,6 +261,8 @@ style sheet roles. Callers pass texts that are already translated.
 | Component | What it is |
 | --- | --- |
 | `make_button(text, variant, size, icon)` | push button; `variant` `"primary"` or `"secondary"`, `size` `"large"`, `"normal"`, `"bar"`, `"compact"` (UI-CMP-01) |
+| `style_button(button, variant, size, icon)` | gives a `QPushButton` subclass the look of `make_button()` |
+| `ElidedButton(min_text_width, max_text_width)` | button whose text is elided in the middle only when the layout gives it less room; `set_full_text(text, tooltip)`; when elided, the tooltip shows the whole text. Used for the adapter name in the top bar |
 | `make_link(text, on_surface)` | button that looks like a link; ink and underlined on surface |
 | `make_label(text, role)` | label with a style sheet role |
 | `SectionLabel(text)` | uppercase mono label above a group of fields; `setText()` keeps it uppercase |
@@ -292,5 +294,5 @@ is not translated.
 
 `gui/assets/app_icon.png` (window icon) and `gui/assets/logo_light.png` /
 `logo_dark.png` (top bar) are generated files. The executables' icons are in
-[`packaging/icons/`](https://github.com/Rumia-tech/RumiaConfigurator/tree/v0.6.0/packaging/icons). All of them come from [`packaging/make_icons.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/packaging/make_icons.py); see
+[`packaging/icons/`](https://github.com/Rumia-tech/RumiaConfigurator/tree/v0.6.1/packaging/icons). All of them come from [`packaging/make_icons.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/packaging/make_icons.py); see
 [Recipes](Recipes#regenerate-icons-and-logos).

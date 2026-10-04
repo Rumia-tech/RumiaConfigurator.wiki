@@ -15,9 +15,9 @@ What is translated and what is not:
 
 Source files:
 
-- [`src/rumia_configurator/gui/i18n.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/i18n.py): `LanguageManager`
-- [`src/rumia_configurator/gui/translations/`](https://github.com/Rumia-tech/RumiaConfigurator/tree/v0.6.0/src/rumia_configurator/gui/translations): `.ts` and `.qm` catalogs
-- [`scripts/i18n.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/scripts/i18n.py): update, compile and check the catalogs
+- [`src/rumia_configurator/gui/i18n.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/i18n.py): `LanguageManager`
+- [`src/rumia_configurator/gui/translations/`](https://github.com/Rumia-tech/RumiaConfigurator/tree/v0.6.1/src/rumia_configurator/gui/translations): `.ts` and `.qm` catalogs
+- [`scripts/i18n.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/scripts/i18n.py): update, compile and check the catalogs
 
 ## Writing translatable text
 
@@ -132,7 +132,7 @@ A `.ts` entry looks like this:
 </context>
 ```
 
-## Tool: [`scripts/i18n.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/scripts/i18n.py)
+## Tool: [`scripts/i18n.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/scripts/i18n.py)
 
 | Command | What it does |
 | --- | --- |
@@ -140,7 +140,7 @@ A `.ts` entry looks like this:
 | `uv run python scripts/i18n.py compile` | runs `pyside6-lrelease` and writes the `.qm` files |
 | `uv run python scripts/i18n.py check` | fails if a `.ts` file is out of date, a text has no translation, or a `.qm` does not match its `.ts` |
 
-`check` is run by [`tests/test_main_window.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/tests/test_main_window.py), so `uv run pytest` fails when a
+`check` is run by [`tests/test_main_window.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/tests/test_main_window.py), so `uv run pytest` fails when a
 new text was not translated or not compiled.
 
 To translate, open a `.ts` file with Qt Linguist:

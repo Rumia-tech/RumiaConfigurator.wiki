@@ -1,31 +1,31 @@
 The interface is written with PySide6 (the official Qt 6 binding for Python),
-entirely in Python code. It lives in [`src/rumia_configurator/gui/`](https://github.com/Rumia-tech/RumiaConfigurator/tree/v0.6.0/src/rumia_configurator/gui). This page
+entirely in Python code. It lives in [`src/rumia_configurator/gui/`](https://github.com/Rumia-tech/RumiaConfigurator/tree/v0.6.1/src/rumia_configurator/gui). This page
 covers the main window and its views; the look is described in
 [Theme](Theme) and the texts in [Translations](Translations).
 
 Source files:
 
-- [`src/rumia_configurator/gui/app.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/app.py): start-up of the interface
-- [`src/rumia_configurator/gui/main_window.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/main_window.py): the main window
-- [`src/rumia_configurator/gui/connection.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/connection.py): the connection controller and its
+- [`src/rumia_configurator/gui/app.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/app.py): start-up of the interface
+- [`src/rumia_configurator/gui/main_window.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/main_window.py): the main window
+- [`src/rumia_configurator/gui/connection.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/connection.py): the connection controller and its
   error messages ([Connection](Connection#the-gui-side))
-- [`src/rumia_configurator/gui/views/adapter_dialog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/adapter_dialog.py): the *Other adapter…*
+- [`src/rumia_configurator/gui/views/adapter_dialog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/adapter_dialog.py): the *Other adapter…*
   dialog
-- [`src/rumia_configurator/gui/views/nmt_menu.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/nmt_menu.py): the NMT menu of a node
-- [`src/rumia_configurator/gui/views/profile_dialog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/profile_dialog.py): *Associate profile…*
+- [`src/rumia_configurator/gui/views/nmt_menu.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/nmt_menu.py): the NMT menu of a node
+- [`src/rumia_configurator/gui/views/profile_dialog.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/profile_dialog.py): *Associate profile…*
   and the list of EDS warnings ([EDS and products](EDS-and-products))
-- [`src/rumia_configurator/gui/dialogs.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/dialogs.py): `confirm_action()`, the confirmation
+- [`src/rumia_configurator/gui/dialogs.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/dialogs.py): `confirm_action()`, the confirmation
   of destructive operations ([Recipes](Recipes#add-an-operation-that-asks-for-confirmation))
-- [`src/rumia_configurator/gui/network.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/network.py): `NetworkController`, scan and
+- [`src/rumia_configurator/gui/network.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/network.py): `NetworkController`, scan and
   heartbeat alarm for the network panel ([Network](Network))
-- [`src/rumia_configurator/gui/live.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/live.py): `LiveData`, the 30 Hz timer that brings
+- [`src/rumia_configurator/gui/live.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/live.py): `LiveData`, the 30 Hz timer that brings
   received frames and traffic statistics to the views
   ([Data flow](Data-flow))
-- [`src/rumia_configurator/gui/views/top_bar.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/top_bar.py), [`src/rumia_configurator/gui/views/node_panel.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/node_panel.py),
-  [`src/rumia_configurator/gui/views/workspace.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/workspace.py), [`src/rumia_configurator/gui/views/status_bar.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/status_bar.py):
+- [`src/rumia_configurator/gui/views/top_bar.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/top_bar.py), [`src/rumia_configurator/gui/views/node_panel.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/node_panel.py),
+  [`src/rumia_configurator/gui/views/workspace.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/workspace.py), [`src/rumia_configurator/gui/views/status_bar.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/status_bar.py):
   the four views
-- [`src/rumia_configurator/gui/views/demo_banner.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/views/demo_banner.py): the demo mode banner
-- [`src/rumia_configurator/gui/theme_demo.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/gui/theme_demo.py): the theme demo window (developer tool)
+- [`src/rumia_configurator/gui/views/demo_banner.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/views/demo_banner.py): the demo mode banner
+- [`src/rumia_configurator/gui/theme_demo.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/gui/theme_demo.py): the theme demo window (developer tool)
 
 ## Start-up: `gui/app.py`
 
@@ -170,9 +170,13 @@ Methods to show the current state: `set_mode()`, `set_language(setting,
 language)` (checks the menu item and writes `IT` or `EN` on the button),
 `set_theme_mode()`, `set_adapters()`, `set_selection()`, `set_bitrate()`,
 `set_connection_state()` and `set_demo()`. `adapter_text()` gives the short
-name of an adapter ("Rumia USB-CAN · COM5"); names longer than 170 px are
-elided in the middle and shown whole in the tooltip, so the bar still fits at
-1366 px.
+name of an adapter ("Rumia USB-CAN · COM5"). The adapter button is an
+`ElidedButton` (`gui/widgets/brand.py`): the name takes up to
+`ADAPTER_TEXT_WIDTH` (220 px) and is elided in the middle only when the window
+is narrower; in `minimumSizeHint()` it counts as `ADAPTER_MIN_TEXT_WIDTH`
+(110 px), so a long name never makes the window wider than 1366 px, also with
+the wider macOS fonts. When the name is elided, the tooltip shows it whole.
+`style_button()` gives a `QPushButton` subclass the look of `make_button()`.
 
 The logo has two versions, `gui/assets/logo_light.png` and `logo_dark.png`
 (white wordmark). The top bar listens to `ThemeManager.changed` and swaps the

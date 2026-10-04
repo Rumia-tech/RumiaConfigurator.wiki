@@ -73,7 +73,7 @@ that exists already prepares for them. Rule 5 is applied by
 
 The package installs one command, `rumia-configurator`, defined in
 `pyproject.toml` as `rumia_configurator.cli:main`. `python -m rumia_configurator`
-does the same through [`src/rumia_configurator/__main__.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/__main__.py).
+does the same through [`src/rumia_configurator/__main__.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/__main__.py).
 
 ```mermaid
 sequenceDiagram

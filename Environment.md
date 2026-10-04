@@ -102,7 +102,7 @@ ignore them in `pyproject.toml`.
 
 ## Continuous integration
 
-[`.github/workflows/ci.yml`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/.github/workflows/ci.yml) runs on GitHub Actions:
+[`.github/workflows/ci.yml`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/.github/workflows/ci.yml) runs on GitHub Actions:
 
 - On every push and pull request: Ubuntu 22.04 only.
 - On version tags (`v*`) and when started by hand: Windows, Ubuntu 22.04 and
@@ -119,7 +119,7 @@ so the tests also run headless on your machine.
 
 ## Versions
 
-The version number lives only in [`src/rumia_configurator/__init__.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.0/src/rumia_configurator/__init__.py)
+The version number lives only in [`src/rumia_configurator/__init__.py`](https://github.com/Rumia-tech/RumiaConfigurator/blob/v0.6.1/src/rumia_configurator/__init__.py)
 (`__version__`); `pyproject.toml` reads it from there. Between releases it has
 a `.devN` suffix, for example `0.6.0.dev0`. A release sets it to the final
 number (`0.6.0`) and creates the matching Git tag `v0.6.0`: the two must match.
